@@ -111,6 +111,7 @@ class WPHC_Admin_Page {
 					'selectAll'        => __( 'Select all', 'wc-product-health-check' ),
 					'deselectAll'      => __( 'Deselect all', 'wc-product-health-check' ),
 					'skus'             => __( 'SKUs', 'wc-product-health-check' ),
+					/* translators: 1: current page number, 2: total number of pages. */
 					'pageOf'           => __( 'Page %1$d of %2$d', 'wc-product-health-check' ),
 				),
 			)
