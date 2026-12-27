@@ -206,16 +206,22 @@ class WPHC_Admin_Page {
 
 		fputcsv( $output, array( 'Product ID', 'Product Name', 'Issue Type', 'Severity', 'Detail', 'Last Modified', 'Edit URL' ) );
 
+		// Values a spreadsheet would run as a formula get a leading quote.
+		$cell = static function ( $value ) {
+			$value = (string) $value;
+			return preg_match( '/^[=+\-@\t\r]/', $value ) ? "'" . $value : $value;
+		};
+
 		foreach ( $data['issues'] as $issue ) {
-			fputcsv( $output, array(
+			fputcsv( $output, array_map( $cell, array(
 				$issue['product_id'],
 				$issue['product_name'],
 				$labels[ $issue['type'] ] ?? $issue['type'],
 				ucfirst( $issue['severity'] ),
 				$issue['detail'],
-				$issue['last_modified'] ? gmdate( 'Y-m-d H:i', $issue['last_modified'] ) : '',
+				$issue['last_modified'] ? wp_date( 'Y-m-d H:i', $issue['last_modified'] ) : '',
 				$issue['edit_url'],
-			) );
+			) ) );
 		}
 
 		fclose( $output );
@@ -447,7 +453,7 @@ class WPHC_Admin_Page {
 							</td>
 							<td class="wphc-col-modified wphc-full-col">
 								<?php if ( ! empty( $issue['last_modified'] ) ) : ?>
-									<span title="<?php echo esc_attr( gmdate( 'Y-m-d H:i', $issue['last_modified'] ) ); ?>">
+									<span title="<?php echo esc_attr( wp_date( 'Y-m-d H:i', $issue['last_modified'] ) ); ?>">
 										<?php echo esc_html( human_time_diff( $issue['last_modified'], time() ) . ' ' . __( 'ago', 'wc-product-health-check' ) ); ?>
 									</span>
 								<?php endif; ?>

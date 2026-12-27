@@ -23,7 +23,7 @@ class WPHC_Health_Checker {
 	 *
 	 * @var string
 	 */
-	const TRANSIENT_KEY = 'wphc_scan_results';
+	const TRANSIENT_KEY = 'wphc_scan_results_v2'; // v2: results of 1.2.0 hold shifted times and &amp; edit links.
 
 	/**
 	 * Transient expiry in seconds (24 hours).
@@ -278,10 +278,14 @@ class WPHC_Health_Checker {
 			}
 
 			// Check 4 for variable: ensure at least one variation has a price.
+			// Read the prices themselves: get_available_variations() leaves out
+			// variations that are out of stock when the store hides those, which
+			// reported products whose variations all have prices.
 			if ( $check_price ) {
 				$has_price = false;
-				foreach ( $product->get_available_variations() as $v_data ) {
-					if ( '' !== $v_data['display_regular_price'] ) {
+				foreach ( $product->get_children() as $variation_id ) {
+					$variation = wc_get_product( $variation_id );
+					if ( $variation instanceof WC_Product_Variation && '' !== (string) $variation->get_regular_price() ) {
 						$has_price = true;
 						break;
 					}
@@ -407,15 +411,21 @@ class WPHC_Health_Checker {
 	 * @return array
 	 */
 	private function make_issue( WC_Product $product, string $type, string $detail, string $severity = 'warning', ?int $variation_id = null ): array {
-		$post          = get_post( $product->get_id() );
-		$last_modified = $post instanceof WP_Post ? strtotime( $post->post_modified ) : 0;
+		$post = get_post( $product->get_id() );
+		// post_modified is site-local time; read as UTC it was off by the
+		// site's UTC offset ("2 hours ago" right after an edit in Sofia).
+		$last_modified = $post instanceof WP_Post && '0000-00-00 00:00:00' !== $post->post_modified_gmt
+			? (int) strtotime( $post->post_modified_gmt . ' UTC' )
+			: 0;
 		$sku           = $product->get_sku();
 
 		return array(
 			'product_id'    => $product->get_id(),
 			'product_name'  => $product->get_name(),
 			'sku'           => $sku,
-			'edit_url'      => get_edit_post_link( $product->get_id() ),
+			// A raw URL: get_edit_post_link() gives &amp; for HTML, which broke the
+			// link in the CSV, and null where no user is logged in (WP-CLI).
+			'edit_url'      => admin_url( 'post.php?post=' . $product->get_id() . '&action=edit' ),
 			'type'          => $type,
 			'severity'      => $severity,
 			'detail'        => $detail,
