@@ -27,8 +27,8 @@ A WordPress plugin that scans your WooCommerce products for common data issues a
 
 ## Requirements
 
-- WordPress 5.8+
-- PHP 7.4+
+- WordPress 6.8+
+- PHP 8.2+
 - WooCommerce (active)
 
 ## Installation

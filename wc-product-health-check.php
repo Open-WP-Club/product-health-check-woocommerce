@@ -7,14 +7,15 @@
  * Plugin URI:        https://github.com/Open-WP-Club/product-health-check-woocommerce
  * Description:       Scans WooCommerce products for common issues such as missing images, empty SKUs, missing prices, and more.
  * Version:           1.2.1
- * Requires at least: 5.8
- * Requires PHP:      7.4
+ * Requires at least: 6.8
+ * Requires PHP:      8.2
  * Author:            OpenWPClub.com
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       wc-product-health-check
  * Domain Path:       /languages
  * Requires Plugins:  woocommerce
+ * Author URI: https://openwpclub.com/
  */
 
 defined( 'ABSPATH' ) || exit;
