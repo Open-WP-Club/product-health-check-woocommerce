@@ -1,6 +1,6 @@
 <?php
 /**
- * WPHC_CLI_Command
+ * WCPHC_CLI_Command
  *
  * Provides a `wp product-health scan` command for running health checks
  * from the command line, useful in CI/CD pipelines and cron jobs.
@@ -17,7 +17,7 @@ if ( ! defined( 'WP_CLI' ) || ! WP_CLI ) {
 /**
  * Scans WooCommerce products for common data quality issues.
  */
-class WPHC_CLI_Command extends WP_CLI_Command {
+class WCPHC_CLI_Command extends WP_CLI_Command {
 
 	/**
 	 * Scan all products and report issues.
@@ -84,7 +84,7 @@ class WPHC_CLI_Command extends WP_CLI_Command {
 		$enabled_checks = array();
 		$checks_raw     = WP_CLI\Utils\get_flag_value( $assoc_args, 'checks', '' );
 		if ( ! empty( $checks_raw ) ) {
-			$all_types = WPHC_Health_Checker::all_check_types();
+			$all_types = WCPHC_Health_Checker::all_check_types();
 			foreach ( explode( ',', $checks_raw ) as $c ) {
 				$c = trim( $c );
 				if ( in_array( $c, $all_types, true ) ) {
@@ -97,14 +97,14 @@ class WPHC_CLI_Command extends WP_CLI_Command {
 
 		WP_CLI::log( 'Scanning products…' );
 
-		$checker = new WPHC_Health_Checker();
+		$checker = new WCPHC_Health_Checker();
 
 		if ( $force ) {
 			$checker->clear_cache();
 		}
 
 		$data   = $checker->run( $force, $enabled_checks );
-		$labels = WPHC_Health_Checker::get_issue_labels();
+		$labels = WCPHC_Health_Checker::get_issue_labels();
 
 		// Filter by severity.
 		$issues = array_values(
@@ -171,4 +171,4 @@ class WPHC_CLI_Command extends WP_CLI_Command {
 	}
 }
 
-WP_CLI::add_command( 'product-health', 'WPHC_CLI_Command' );
+WP_CLI::add_command( 'product-health', 'WCPHC_CLI_Command' );

@@ -34,4 +34,4 @@ jobs:
       build-command: |
         # The tag is the version.
         sed -i "s/Version:           .*/Version:           ${PLUGIN_VERSION}/" wc-product-health-check.php
-        sed -i "s/define( 'WPHC_VERSION', '.*' );/define( 'WPHC_VERSION', '${PLUGIN_VERSION}' );/" wc-product-health-check.php
+        sed -i "s/define( 'WCPHC_VERSION', '.*' );/define( 'WCPHC_VERSION', '${PLUGIN_VERSION}' );/" wc-product-health-check.php

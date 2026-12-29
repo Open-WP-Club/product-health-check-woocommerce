@@ -2,25 +2,25 @@
  * WooCommerce Product Health Check — Admin JS
  */
 
-/* global wphcData, jQuery */
+/* global wcphcData, jQuery */
 
 ( function ( $, data ) {
 	'use strict';
 
-	var $runBtn       = $( '#wphc-run-scan' );
-	var $clearBtn     = $( '#wphc-clear-cache' );
-	var $csvBtn       = $( '#wphc-export-csv' );
-	var $spinner      = $( '#wphc-spinner' );
-	var $status       = $( '#wphc-status' );
-	var $summaryWrap  = $( '#wphc-summary-wrap' );
-	var $tableWrap    = $( '#wphc-table-wrap' );
-	var $filterSel    = $( '#wphc-filter-type' );
-	var $toggleAll    = $( '#wphc-toggle-all' );
-	var $skuExport    = $( '#wphc-sku-export' );
-	var $skuTextarea  = $( '#wphc-sku-textarea' );
-	var $skuCount     = $( '#wphc-sku-count' );
-	var $copyBtn      = $( '#wphc-copy-skus' );
-	var $copyFeedback = $( '#wphc-copy-feedback' );
+	var $runBtn       = $( '#wcphc-run-scan' );
+	var $clearBtn     = $( '#wcphc-clear-cache' );
+	var $csvBtn       = $( '#wcphc-export-csv' );
+	var $spinner      = $( '#wcphc-spinner' );
+	var $status       = $( '#wcphc-status' );
+	var $summaryWrap  = $( '#wcphc-summary-wrap' );
+	var $tableWrap    = $( '#wcphc-table-wrap' );
+	var $filterSel    = $( '#wcphc-filter-type' );
+	var $toggleAll    = $( '#wcphc-toggle-all' );
+	var $skuExport    = $( '#wcphc-sku-export' );
+	var $skuTextarea  = $( '#wcphc-sku-textarea' );
+	var $skuCount     = $( '#wcphc-sku-count' );
+	var $copyBtn      = $( '#wcphc-copy-skus' );
+	var $copyFeedback = $( '#wcphc-copy-feedback' );
 
 	var pageSize    = parseInt( data.pageSize, 10 ) || 50;
 	var currentPage = 1;
@@ -48,7 +48,7 @@
 
 	function getSelectedChecks() {
 		var checks = [];
-		$( '.wphc-check:checked' ).each( function () {
+		$( '.wcphc-check:checked' ).each( function () {
 			checks.push( $( this ).val() );
 		} );
 		return checks;
@@ -119,11 +119,11 @@
 	------------------------------------------------------------------------- */
 
 	function getVisibleRows() {
-		return $( '#wphc-issues-tbody tr' ).not( '.wphc-filtered' );
+		return $( '#wcphc-issues-tbody tr' ).not( '.wcphc-filtered' );
 	}
 
 	function applyFilter( type ) {
-		var $tbody = $( '#wphc-issues-tbody' );
+		var $tbody = $( '#wcphc-issues-tbody' );
 		if ( ! $tbody.length ) {
 			return;
 		}
@@ -131,9 +131,9 @@
 		$tbody.find( 'tr' ).each( function () {
 			var $row = $( this );
 			if ( 'all' === type || $row.data( 'issue-type' ) === type ) {
-				$row.removeClass( 'wphc-filtered' );
+				$row.removeClass( 'wcphc-filtered' );
 			} else {
-				$row.addClass( 'wphc-filtered' );
+				$row.addClass( 'wcphc-filtered' );
 			}
 		} );
 
@@ -149,11 +149,11 @@
 		var $rows      = getVisibleRows();
 		var total      = $rows.length;
 		var totalPages = Math.ceil( total / pageSize );
-		var $pager     = $( '#wphc-pagination' );
+		var $pager     = $( '#wcphc-pagination' );
 
 		// Hide all visible rows, then show the current page slice.
-		$rows.addClass( 'wphc-hidden' );
-		$rows.slice( ( currentPage - 1 ) * pageSize, currentPage * pageSize ).removeClass( 'wphc-hidden' );
+		$rows.addClass( 'wcphc-hidden' );
+		$rows.slice( ( currentPage - 1 ) * pageSize, currentPage * pageSize ).removeClass( 'wcphc-hidden' );
 
 		if ( totalPages <= 1 ) {
 			$pager.hide();
@@ -169,20 +169,20 @@
 		var nextDisabled = currentPage >= totalPages ? ' disabled' : '';
 
 		$pager.html(
-			'<button class="button wphc-page-prev"' + prevDisabled + '>&laquo; Prev</button>' +
-			'<span class="wphc-page-label">' + label + '</span>' +
-			'<button class="button wphc-page-next"' + nextDisabled + '>Next &raquo;</button>'
+			'<button class="button wcphc-page-prev"' + prevDisabled + '>&laquo; Prev</button>' +
+			'<span class="wcphc-page-label">' + label + '</span>' +
+			'<button class="button wcphc-page-next"' + nextDisabled + '>Next &raquo;</button>'
 		).show();
 	}
 
-	$( document ).on( 'click', '.wphc-page-prev', function () {
+	$( document ).on( 'click', '.wcphc-page-prev', function () {
 		if ( currentPage > 1 ) {
 			currentPage--;
 			applyPagination();
 		}
 	} );
 
-	$( document ).on( 'click', '.wphc-page-next', function () {
+	$( document ).on( 'click', '.wcphc-page-next', function () {
 		var total = getVisibleRows().length;
 		if ( currentPage < Math.ceil( total / pageSize ) ) {
 			currentPage++;
@@ -196,7 +196,7 @@
 
 	$csvBtn.on( 'click', function () {
 		// Check all boxes so the label state is consistent after export.
-		$( '.wphc-check' ).prop( 'checked', true );
+		$( '.wcphc-check' ).prop( 'checked', true );
 		$toggleAll.text( data.i18n.deselectAll );
 
 		var url = data.ajaxUrl +
@@ -211,19 +211,19 @@
 
 	function applyView( view ) {
 		currentView = view;
-		var $table = $( '.wphc-issues-table' );
+		var $table = $( '.wcphc-issues-table' );
 
-		$( '.wphc-view-btn' ).removeClass( 'wphc-view-btn--active' );
-		$( '.wphc-view-btn[data-view="' + view + '"]' ).addClass( 'wphc-view-btn--active' );
+		$( '.wcphc-view-btn' ).removeClass( 'wcphc-view-btn--active' );
+		$( '.wcphc-view-btn[data-view="' + view + '"]' ).addClass( 'wcphc-view-btn--active' );
 
 		if ( 'sku' === view ) {
-			$table.addClass( 'wphc-view-sku-only' );
+			$table.addClass( 'wcphc-view-sku-only' );
 		} else {
-			$table.removeClass( 'wphc-view-sku-only' );
+			$table.removeClass( 'wcphc-view-sku-only' );
 		}
 	}
 
-	$( document ).on( 'click', '.wphc-view-btn', function () {
+	$( document ).on( 'click', '.wcphc-view-btn', function () {
 		applyView( $( this ).data( 'view' ) );
 	} );
 
@@ -232,14 +232,14 @@
 	------------------------------------------------------------------------- */
 
 	$toggleAll.on( 'click', function () {
-		var $checks    = $( '.wphc-check' );
+		var $checks    = $( '.wcphc-check' );
 		var allChecked = $checks.filter( ':checked' ).length === $checks.length;
 		$checks.prop( 'checked', ! allChecked );
 		$( this ).text( allChecked ? data.i18n.selectAll : data.i18n.deselectAll );
 	} );
 
-	$( document ).on( 'change', '.wphc-check', function () {
-		var $checks    = $( '.wphc-check' );
+	$( document ).on( 'change', '.wcphc-check', function () {
+		var $checks    = $( '.wcphc-check' );
 		var allChecked = $checks.filter( ':checked' ).length === $checks.length;
 		$toggleAll.text( allChecked ? data.i18n.deselectAll : data.i18n.selectAll );
 	} );
@@ -248,12 +248,12 @@
 	   Mobile filter drawer toggle
 	------------------------------------------------------------------------- */
 
-	$( '#wphc-filter-toggle' ).on( 'click', function () {
+	$( '#wcphc-filter-toggle' ).on( 'click', function () {
 		var $btn    = $( this );
-		var $drawer = $( '#wphc-filter-drawer' );
+		var $drawer = $( '#wcphc-filter-drawer' );
 		var open    = $btn.attr( 'aria-expanded' ) === 'true';
 		$btn.attr( 'aria-expanded', open ? 'false' : 'true' );
-		$drawer.toggleClass( 'wphc-filter--open', ! open );
+		$drawer.toggleClass( 'wcphc-filter--open', ! open );
 	} );
 
 	/* -------------------------------------------------------------------------
@@ -298,8 +298,8 @@
 
 	// Force all checkboxes checked on load — prevents browser from restoring a
 	// previous unchecked state via form autocomplete.
-	$( '.wphc-check' ).prop( 'checked', true );
+	$( '.wcphc-check' ).prop( 'checked', true );
 
 	applyFilter( $filterSel.val() );
 
-} )( jQuery, wphcData );
+} )( jQuery, wcphcData );

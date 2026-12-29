@@ -1,6 +1,6 @@
 <?php
 /**
- * WPHC_Admin_Page
+ * WCPHC_Admin_Page
  *
  * Registers the WP Admin menu item and renders the Product Health dashboard page.
  * Also handles the AJAX scan endpoint.
@@ -10,7 +10,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-class WPHC_Admin_Page {
+class WCPHC_Admin_Page {
 
 	/**
 	 * Admin page slug.
@@ -24,22 +24,22 @@ class WPHC_Admin_Page {
 	 *
 	 * @var string
 	 */
-	const AJAX_ACTION      = 'wphc_run_scan';
-	const AJAX_CSV_ACTION  = 'wphc_export_csv';
+	const AJAX_ACTION      = 'wcphc_run_scan';
+	const AJAX_CSV_ACTION  = 'wcphc_export_csv';
 	const PAGE_SIZE        = 50;
 
 	/**
 	 * Health checker instance.
 	 *
-	 * @var WPHC_Health_Checker
+	 * @var WCPHC_Health_Checker
 	 */
-	private WPHC_Health_Checker $checker;
+	private WCPHC_Health_Checker $checker;
 
 	/**
 	 * Constructor.
 	 */
 	public function __construct() {
-		$this->checker = new WPHC_Health_Checker();
+		$this->checker = new WCPHC_Health_Checker();
 	}
 
 	/**
@@ -78,23 +78,23 @@ class WPHC_Admin_Page {
 		}
 
 		wp_enqueue_style(
-			'wphc-admin',
-			WPHC_PLUGIN_URL . 'assets/admin.css',
+			'wcphc-admin',
+			WCPHC_PLUGIN_URL . 'assets/admin.css',
 			array(),
-			WPHC_VERSION
+			WCPHC_VERSION
 		);
 
 		wp_enqueue_script(
-			'wphc-admin',
-			WPHC_PLUGIN_URL . 'assets/admin.js',
+			'wcphc-admin',
+			WCPHC_PLUGIN_URL . 'assets/admin.js',
 			array( 'jquery' ),
-			WPHC_VERSION,
+			WCPHC_VERSION,
 			true
 		);
 
 		wp_localize_script(
-			'wphc-admin',
-			'wphcData',
+			'wcphc-admin',
+			'wcphcData',
 			array(
 				'ajaxUrl'   => admin_url( 'admin-ajax.php' ),
 				'action'    => self::AJAX_ACTION,
@@ -134,7 +134,7 @@ class WPHC_Admin_Page {
 			// Sanitize enabled checks from POST.
 			$enabled_checks = array();
 			if ( ! empty( $_POST['checks'] ) && is_array( $_POST['checks'] ) ) {
-				$all_types = WPHC_Health_Checker::all_check_types();
+				$all_types = WCPHC_Health_Checker::all_check_types();
 				foreach ( array_map( 'sanitize_key', wp_unslash( $_POST['checks'] ) ) as $check ) {
 					if ( in_array( $check, $all_types, true ) ) {
 						$enabled_checks[] = $check;
@@ -192,7 +192,7 @@ class WPHC_Admin_Page {
 		// Always export with all checks — runs scan if full cache not available.
 		$data = $this->checker->run( false, array() );
 
-		$labels   = WPHC_Health_Checker::get_issue_labels();
+		$labels   = WCPHC_Health_Checker::get_issue_labels();
 		$filename = 'product-health-check-' . gmdate( 'Y-m-d' ) . '.csv';
 
 		header( 'Content-Type: text/csv; charset=utf-8' );
@@ -237,63 +237,63 @@ class WPHC_Admin_Page {
 		}
 
 		// Load cached data for initial render (don't auto-run a fresh scan).
-		$data   = get_transient( WPHC_Health_Checker::TRANSIENT_KEY );
-		$labels = WPHC_Health_Checker::get_issue_labels();
+		$data   = get_transient( WCPHC_Health_Checker::TRANSIENT_KEY );
+		$labels = WCPHC_Health_Checker::get_issue_labels();
 		?>
-		<div class="wrap wphc-wrap">
+		<div class="wrap wcphc-wrap">
 			<h1 class="wp-heading-inline">
 				<?php esc_html_e( 'WooCommerce Product Health Check', 'wc-product-health-check' ); ?>
 			</h1>
 
 			<!-- Checks selector panel -->
-			<div class="wphc-checks-panel">
-				<strong class="wphc-checks-label"><?php esc_html_e( 'Checks to run:', 'wc-product-health-check' ); ?></strong>
-				<div class="wphc-checks-list">
+			<div class="wcphc-checks-panel">
+				<strong class="wcphc-checks-label"><?php esc_html_e( 'Checks to run:', 'wc-product-health-check' ); ?></strong>
+				<div class="wcphc-checks-list">
 					<?php foreach ( $labels as $key => $label ) : ?>
-						<label class="wphc-check-item">
-							<input type="checkbox" class="wphc-check" name="wphc_checks[]" value="<?php echo esc_attr( $key ); ?>" checked autocomplete="off" />
+						<label class="wcphc-check-item">
+							<input type="checkbox" class="wcphc-check" name="wcphc_checks[]" value="<?php echo esc_attr( $key ); ?>" checked autocomplete="off" />
 							<?php echo esc_html( $label ); ?>
 						</label>
 					<?php endforeach; ?>
 				</div>
-				<button type="button" id="wphc-toggle-all" class="button-link"><?php esc_html_e( 'Deselect all', 'wc-product-health-check' ); ?></button>
+				<button type="button" id="wcphc-toggle-all" class="button-link"><?php esc_html_e( 'Deselect all', 'wc-product-health-check' ); ?></button>
 			</div>
 
-			<div class="wphc-toolbar">
-				<div class="wphc-toolbar-actions">
-					<button id="wphc-run-scan" class="button button-primary">
+			<div class="wcphc-toolbar">
+				<div class="wcphc-toolbar-actions">
+					<button id="wcphc-run-scan" class="button button-primary">
 						<?php esc_html_e( 'Run Scan', 'wc-product-health-check' ); ?>
 					</button>
-					<button id="wphc-clear-cache" class="button button-secondary">
+					<button id="wcphc-clear-cache" class="button button-secondary">
 						<?php esc_html_e( 'Clear Cache &amp; Re-scan', 'wc-product-health-check' ); ?>
 					</button>
-					<button id="wphc-export-csv" class="button button-secondary" <?php echo ( false === $data ) ? 'disabled' : ''; ?>>
+					<button id="wcphc-export-csv" class="button button-secondary" <?php echo ( false === $data ) ? 'disabled' : ''; ?>>
 						<?php esc_html_e( 'Export CSV', 'wc-product-health-check' ); ?>
 					</button>
 
-					<div class="wphc-view-toggle" role="group">
-						<button id="wphc-view-full" class="button wphc-view-btn wphc-view-btn--active" data-view="full">
+					<div class="wcphc-view-toggle" role="group">
+						<button id="wcphc-view-full" class="button wcphc-view-btn wcphc-view-btn--active" data-view="full">
 							<?php esc_html_e( 'Full view', 'wc-product-health-check' ); ?>
 						</button>
-						<button id="wphc-view-sku" class="button wphc-view-btn" data-view="sku">
+						<button id="wcphc-view-sku" class="button wcphc-view-btn" data-view="sku">
 							<?php esc_html_e( 'SKU only', 'wc-product-health-check' ); ?>
 						</button>
 					</div>
 				</div>
 
-				<div class="wphc-toolbar-status">
-					<span id="wphc-spinner" class="wphc-spinner" style="display:none;" aria-hidden="true"></span>
-					<span id="wphc-status" class="wphc-status" aria-live="polite"></span>
+				<div class="wcphc-toolbar-status">
+					<span id="wcphc-spinner" class="wcphc-spinner" style="display:none;" aria-hidden="true"></span>
+					<span id="wcphc-status" class="wcphc-status" aria-live="polite"></span>
 				</div>
 
-				<button type="button" id="wphc-filter-toggle" aria-expanded="false" aria-controls="wphc-filter-drawer">
+				<button type="button" id="wcphc-filter-toggle" aria-expanded="false" aria-controls="wcphc-filter-drawer">
 					<?php esc_html_e( 'Filter issues', 'wc-product-health-check' ); ?>
-					<span class="wphc-filter-toggle-arrow" aria-hidden="true">&#9660;</span>
+					<span class="wcphc-filter-toggle-arrow" aria-hidden="true">&#9660;</span>
 				</button>
 
-				<div id="wphc-filter-drawer" class="wphc-filter">
-					<label for="wphc-filter-type"><?php esc_html_e( 'Filter:', 'wc-product-health-check' ); ?></label>
-					<select id="wphc-filter-type">
+				<div id="wcphc-filter-drawer" class="wcphc-filter">
+					<label for="wcphc-filter-type"><?php esc_html_e( 'Filter:', 'wc-product-health-check' ); ?></label>
+					<select id="wcphc-filter-type">
 						<option value="all"><?php esc_html_e( 'All Issues', 'wc-product-health-check' ); ?></option>
 						<?php foreach ( $labels as $key => $label ) : ?>
 							<option value="<?php echo esc_attr( $key ); ?>"><?php echo esc_html( $label ); ?></option>
@@ -302,27 +302,27 @@ class WPHC_Admin_Page {
 				</div>
 			</div>
 
-			<div id="wphc-summary-wrap">
+			<div id="wcphc-summary-wrap">
 				<?php if ( false !== $data ) : ?>
 					<?php $this->render_summary( $data ); ?>
 				<?php endif; ?>
 			</div>
 
-			<div id="wphc-table-wrap">
+			<div id="wcphc-table-wrap">
 				<?php if ( false !== $data ) : ?>
 					<?php $this->render_table( $data ); ?>
 				<?php else : ?>
-					<p class="wphc-no-data">
+					<p class="wcphc-no-data">
 						<?php esc_html_e( 'No scan results yet. Click "Run Scan" to begin.', 'wc-product-health-check' ); ?>
 					</p>
 				<?php endif; ?>
 			</div>
 
 			<!-- SKU Export -->
-			<div id="wphc-sku-export" class="wphc-sku-export" <?php echo ( false === $data || empty( $data['skus'] ) ) ? 'style="display:none;"' : ''; ?>>
-				<div class="wphc-sku-export-header">
+			<div id="wcphc-sku-export" class="wcphc-sku-export" <?php echo ( false === $data || empty( $data['skus'] ) ) ? 'style="display:none;"' : ''; ?>>
+				<div class="wcphc-sku-export-header">
 					<strong><?php esc_html_e( 'SKU Export', 'wc-product-health-check' ); ?></strong>
-					<span id="wphc-sku-count" class="wphc-sku-count">
+					<span id="wcphc-sku-count" class="wcphc-sku-count">
 						<?php
 						if ( false !== $data && ! empty( $data['skus'] ) ) {
 							printf(
@@ -333,14 +333,14 @@ class WPHC_Admin_Page {
 						}
 						?>
 					</span>
-					<button type="button" id="wphc-copy-skus" class="button button-secondary button-small">
+					<button type="button" id="wcphc-copy-skus" class="button button-secondary button-small">
 						<?php esc_html_e( 'Copy to clipboard', 'wc-product-health-check' ); ?>
 					</button>
-					<span id="wphc-copy-feedback" class="wphc-copy-feedback" style="display:none;">
+					<span id="wcphc-copy-feedback" class="wcphc-copy-feedback" style="display:none;">
 						<?php esc_html_e( 'Copied!', 'wc-product-health-check' ); ?>
 					</span>
 				</div>
-				<textarea id="wphc-sku-textarea" class="wphc-sku-textarea" readonly><?php
+				<textarea id="wcphc-sku-textarea" class="wcphc-sku-textarea" readonly><?php
 					if ( false !== $data && ! empty( $data['skus'] ) ) {
 						echo esc_textarea( implode( ', ', $data['skus'] ) );
 					}
@@ -356,30 +356,30 @@ class WPHC_Admin_Page {
 	 * @param array $data Scan result data.
 	 */
 	private function render_summary( array $data ): void {
-		$labels      = WPHC_Health_Checker::get_issue_labels();
+		$labels      = WCPHC_Health_Checker::get_issue_labels();
 		$total_issues = count( $data['issues'] );
 		$scanned_at  = isset( $data['scanned_at'] ) ? $data['scanned_at'] : 0;
 		?>
-		<div class="wphc-summary">
-			<div class="wphc-summary-card wphc-card-total">
-				<span class="wphc-card-number"><?php echo esc_html( number_format_i18n( $data['scanned'] ) ); ?></span>
-				<span class="wphc-card-label"><?php esc_html_e( 'Products Scanned', 'wc-product-health-check' ); ?></span>
+		<div class="wcphc-summary">
+			<div class="wcphc-summary-card wcphc-card-total">
+				<span class="wcphc-card-number"><?php echo esc_html( number_format_i18n( $data['scanned'] ) ); ?></span>
+				<span class="wcphc-card-label"><?php esc_html_e( 'Products Scanned', 'wc-product-health-check' ); ?></span>
 			</div>
-			<div class="wphc-summary-card wphc-card-issues">
-				<span class="wphc-card-number"><?php echo esc_html( number_format_i18n( $total_issues ) ); ?></span>
-				<span class="wphc-card-label"><?php esc_html_e( 'Total Issues', 'wc-product-health-check' ); ?></span>
+			<div class="wcphc-summary-card wcphc-card-issues">
+				<span class="wcphc-card-number"><?php echo esc_html( number_format_i18n( $total_issues ) ); ?></span>
+				<span class="wcphc-card-label"><?php esc_html_e( 'Total Issues', 'wc-product-health-check' ); ?></span>
 			</div>
 			<?php foreach ( $data['counts'] as $type => $count ) : ?>
 				<?php if ( $count > 0 ) : ?>
-					<div class="wphc-summary-card wphc-card-type">
-						<span class="wphc-card-number"><?php echo esc_html( number_format_i18n( $count ) ); ?></span>
-						<span class="wphc-card-label"><?php echo esc_html( $labels[ $type ] ?? $type ); ?></span>
+					<div class="wcphc-summary-card wcphc-card-type">
+						<span class="wcphc-card-number"><?php echo esc_html( number_format_i18n( $count ) ); ?></span>
+						<span class="wcphc-card-label"><?php echo esc_html( $labels[ $type ] ?? $type ); ?></span>
 					</div>
 				<?php endif; ?>
 			<?php endforeach; ?>
 		</div>
 		<?php if ( $scanned_at > 0 ) : ?>
-			<p class="wphc-scanned-at">
+			<p class="wcphc-scanned-at">
 				<?php
 				printf(
 					/* translators: %s: human-readable time difference */
@@ -399,10 +399,10 @@ class WPHC_Admin_Page {
 	 */
 	private function render_table( array $data ): void {
 		$issues = $data['issues'];
-		$labels = WPHC_Health_Checker::get_issue_labels();
+		$labels = WCPHC_Health_Checker::get_issue_labels();
 
 		if ( empty( $issues ) ) {
-			echo '<p class="wphc-no-issues">' . esc_html__( 'No issues found — your products look healthy!', 'wc-product-health-check' ) . '</p>';
+			echo '<p class="wcphc-no-issues">' . esc_html__( 'No issues found — your products look healthy!', 'wc-product-health-check' ) . '</p>';
 			return;
 		}
 
@@ -412,53 +412,53 @@ class WPHC_Admin_Page {
 			$grouped[ $issue['product_id'] ][] = $issue;
 		}
 		?>
-		<table class="wp-list-table widefat fixed striped wphc-issues-table">
+		<table class="wp-list-table widefat fixed striped wcphc-issues-table">
 			<thead>
 				<tr>
-					<th scope="col" class="wphc-col-product"><?php esc_html_e( 'Product', 'wc-product-health-check' ); ?></th>
-					<th scope="col" class="wphc-col-sku"><?php esc_html_e( 'SKU', 'wc-product-health-check' ); ?></th>
-					<th scope="col" class="wphc-col-type wphc-full-col"><?php esc_html_e( 'Issue Type', 'wc-product-health-check' ); ?></th>
-					<th scope="col" class="wphc-col-detail wphc-full-col"><?php esc_html_e( 'Detail', 'wc-product-health-check' ); ?></th>
-					<th scope="col" class="wphc-col-modified wphc-full-col"><?php esc_html_e( 'Last Modified', 'wc-product-health-check' ); ?></th>
-					<th scope="col" class="wphc-col-actions"><?php esc_html_e( 'Actions', 'wc-product-health-check' ); ?></th>
+					<th scope="col" class="wcphc-col-product"><?php esc_html_e( 'Product', 'wc-product-health-check' ); ?></th>
+					<th scope="col" class="wcphc-col-sku"><?php esc_html_e( 'SKU', 'wc-product-health-check' ); ?></th>
+					<th scope="col" class="wcphc-col-type wcphc-full-col"><?php esc_html_e( 'Issue Type', 'wc-product-health-check' ); ?></th>
+					<th scope="col" class="wcphc-col-detail wcphc-full-col"><?php esc_html_e( 'Detail', 'wc-product-health-check' ); ?></th>
+					<th scope="col" class="wcphc-col-modified wcphc-full-col"><?php esc_html_e( 'Last Modified', 'wc-product-health-check' ); ?></th>
+					<th scope="col" class="wcphc-col-actions"><?php esc_html_e( 'Actions', 'wc-product-health-check' ); ?></th>
 				</tr>
 			</thead>
-			<tbody id="wphc-issues-tbody">
+			<tbody id="wcphc-issues-tbody">
 				<?php foreach ( $grouped as $product_id => $product_issues ) : ?>
 					<?php $first = true; ?>
 					<?php foreach ( $product_issues as $issue ) : ?>
 						<tr data-issue-type="<?php echo esc_attr( $issue['type'] ); ?>" data-severity="<?php echo esc_attr( $issue['severity'] ); ?>">
-							<td class="wphc-col-product">
+							<td class="wcphc-col-product">
 								<?php if ( $first ) : ?>
 									<strong><?php echo esc_html( $issue['product_name'] ); ?></strong>
 									<?php $first = false; ?>
 								<?php else : ?>
-									<span class="wphc-product-name-repeat" aria-hidden="true">— <?php echo esc_html( $issue['product_name'] ); ?></span>
+									<span class="wcphc-product-name-repeat" aria-hidden="true">— <?php echo esc_html( $issue['product_name'] ); ?></span>
 								<?php endif; ?>
 							</td>
-							<td class="wphc-col-sku">
+							<td class="wcphc-col-sku">
 								<?php if ( ! empty( $issue['sku'] ) ) : ?>
 									<code><?php echo esc_html( $issue['sku'] ); ?></code>
 								<?php else : ?>
-									<span class="wphc-no-sku">—</span>
+									<span class="wcphc-no-sku">—</span>
 								<?php endif; ?>
 							</td>
-							<td class="wphc-col-type wphc-full-col">
-								<span class="wphc-badge wphc-badge--<?php echo esc_attr( $issue['severity'] ); ?>">
+							<td class="wcphc-col-type wcphc-full-col">
+								<span class="wcphc-badge wcphc-badge--<?php echo esc_attr( $issue['severity'] ); ?>">
 									<?php echo esc_html( $labels[ $issue['type'] ] ?? $issue['type'] ); ?>
 								</span>
 							</td>
-							<td class="wphc-col-detail wphc-full-col">
+							<td class="wcphc-col-detail wcphc-full-col">
 								<?php echo esc_html( $issue['detail'] ); ?>
 							</td>
-							<td class="wphc-col-modified wphc-full-col">
+							<td class="wcphc-col-modified wcphc-full-col">
 								<?php if ( ! empty( $issue['last_modified'] ) ) : ?>
 									<span title="<?php echo esc_attr( wp_date( 'Y-m-d H:i', $issue['last_modified'] ) ); ?>">
 										<?php echo esc_html( human_time_diff( $issue['last_modified'], time() ) . ' ' . __( 'ago', 'wc-product-health-check' ) ); ?>
 									</span>
 								<?php endif; ?>
 							</td>
-							<td class="wphc-col-actions">
+							<td class="wcphc-col-actions">
 								<?php if ( ! empty( $issue['edit_url'] ) ) : ?>
 									<a href="<?php echo esc_url( $issue['edit_url'] ); ?>" class="button button-small">
 										<?php esc_html_e( 'Edit Product', 'wc-product-health-check' ); ?>
@@ -473,14 +473,14 @@ class WPHC_Admin_Page {
 				<tr>
 					<th scope="col"><?php esc_html_e( 'Product', 'wc-product-health-check' ); ?></th>
 					<th scope="col"><?php esc_html_e( 'SKU', 'wc-product-health-check' ); ?></th>
-					<th scope="col" class="wphc-full-col"><?php esc_html_e( 'Issue Type', 'wc-product-health-check' ); ?></th>
-					<th scope="col" class="wphc-full-col"><?php esc_html_e( 'Detail', 'wc-product-health-check' ); ?></th>
-					<th scope="col" class="wphc-full-col"><?php esc_html_e( 'Last Modified', 'wc-product-health-check' ); ?></th>
+					<th scope="col" class="wcphc-full-col"><?php esc_html_e( 'Issue Type', 'wc-product-health-check' ); ?></th>
+					<th scope="col" class="wcphc-full-col"><?php esc_html_e( 'Detail', 'wc-product-health-check' ); ?></th>
+					<th scope="col" class="wcphc-full-col"><?php esc_html_e( 'Last Modified', 'wc-product-health-check' ); ?></th>
 					<th scope="col"><?php esc_html_e( 'Actions', 'wc-product-health-check' ); ?></th>
 				</tr>
 			</tfoot>
 		</table>
-		<div id="wphc-pagination" class="wphc-pagination" style="display:none;"></div>
+		<div id="wcphc-pagination" class="wcphc-pagination" style="display:none;"></div>
 		<?php
 	}
 }

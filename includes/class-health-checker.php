@@ -1,6 +1,6 @@
 <?php
 /**
- * WPHC_Health_Checker
+ * WCPHC_Health_Checker
  *
  * Runs all product health checks and returns a structured array of issues.
  *
@@ -9,7 +9,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-class WPHC_Health_Checker {
+class WCPHC_Health_Checker {
 
 	/**
 	 * Batch size for product queries.
@@ -23,7 +23,7 @@ class WPHC_Health_Checker {
 	 *
 	 * @var string
 	 */
-	const TRANSIENT_KEY = 'wphc_scan_results_v2'; // v2: results of 1.2.0 hold shifted times and &amp; edit links.
+	const TRANSIENT_KEY = 'wcphc_scan_results_v2'; // v2: results of 1.2.0 hold shifted times and &amp; edit links.
 
 	/**
 	 * Transient expiry in seconds (24 hours).
