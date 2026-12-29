@@ -13,19 +13,22 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 /**
  * Remove the plugin's data from the current site.
  */
-function wphc_uninstall_site() {
+function wcphc_uninstall_site() {
 	global $wpdb;
 
+	delete_transient( 'wcphc_scan_results_v2' );
+	delete_transient( 'wcphc_scan_results' );
+	// Keys written before the prefix changed from wphc to wcphc in 1.2.2.
 	delete_transient( 'wphc_scan_results_v2' );
 	delete_transient( 'wphc_scan_results' );
 }
 
 if ( is_multisite() ) {
-	foreach ( get_sites( array( 'fields' => 'ids', 'number' => 0 ) ) as $wphc_site_id ) {
-		switch_to_blog( $wphc_site_id );
-		wphc_uninstall_site();
+	foreach ( get_sites( array( 'fields' => 'ids', 'number' => 0 ) ) as $wcphc_site_id ) {
+		switch_to_blog( $wcphc_site_id );
+		wcphc_uninstall_site();
 		restore_current_blog();
 	}
 } else {
-	wphc_uninstall_site();
+	wcphc_uninstall_site();
 }
