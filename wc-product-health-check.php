@@ -63,3 +63,13 @@ function wphc_init() {
 	$admin_page->init();
 }
 add_action( 'plugins_loaded', 'wphc_init' );
+
+// The plugin never reads or writes orders, so it works with High-Performance Order Storage.
+add_action(
+	'before_woocommerce_init',
+	static function () {
+		if ( class_exists( \Automattic\WooCommerce\Utilities\FeaturesUtil::class ) ) {
+			\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'custom_order_tables', __FILE__, true );
+		}
+	}
+);
