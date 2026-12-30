@@ -77,7 +77,11 @@ class WCPHC_CLI_Command extends WP_CLI_Command {
 		$format   = WP_CLI\Utils\get_flag_value( $assoc_args, 'format', 'table' );
 		$severity = WP_CLI\Utils\get_flag_value( $assoc_args, 'severity', 'info' );
 
-		$severity_rank = array( 'info' => 0, 'warning' => 1, 'critical' => 2 );
+		$severity_rank = array(
+			'info'     => 0,
+			'warning'  => 1,
+			'critical' => 2,
+		);
 		$min_rank      = $severity_rank[ $severity ] ?? 0;
 
 		// Parse --checks flag.
@@ -160,9 +164,12 @@ class WCPHC_CLI_Command extends WP_CLI_Command {
 
 		// Exit with error code if there are critical issues — useful for CI.
 		$has_critical = ! empty(
-			array_filter( $issues, function ( $i ) {
-				return 'critical' === $i['severity'];
-			} )
+			array_filter(
+				$issues,
+				function ( $i ) {
+					return 'critical' === $i['severity'];
+				}
+			)
 		);
 
 		if ( $has_critical ) {

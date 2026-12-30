@@ -24,9 +24,9 @@ class WCPHC_Admin_Page {
 	 *
 	 * @var string
 	 */
-	const AJAX_ACTION      = 'wcphc_run_scan';
-	const AJAX_CSV_ACTION  = 'wcphc_export_csv';
-	const PAGE_SIZE        = 50;
+	const AJAX_ACTION     = 'wcphc_run_scan';
+	const AJAX_CSV_ACTION = 'wcphc_export_csv';
+	const PAGE_SIZE       = 50;
 
 	/**
 	 * Health checker instance.
@@ -213,15 +213,21 @@ class WCPHC_Admin_Page {
 		};
 
 		foreach ( $data['issues'] as $issue ) {
-			fputcsv( $output, array_map( $cell, array(
-				$issue['product_id'],
-				$issue['product_name'],
-				$labels[ $issue['type'] ] ?? $issue['type'],
-				ucfirst( $issue['severity'] ),
-				$issue['detail'],
-				$issue['last_modified'] ? wp_date( 'Y-m-d H:i', $issue['last_modified'] ) : '',
-				$issue['edit_url'],
-			) ) );
+			fputcsv(
+				$output,
+				array_map(
+					$cell,
+					array(
+						$issue['product_id'],
+						$issue['product_name'],
+						$labels[ $issue['type'] ] ?? $issue['type'],
+						ucfirst( $issue['severity'] ),
+						$issue['detail'],
+						$issue['last_modified'] ? wp_date( 'Y-m-d H:i', $issue['last_modified'] ) : '',
+						$issue['edit_url'],
+					)
+				)
+			);
 		}
 
 		fclose( $output );
@@ -341,9 +347,9 @@ class WCPHC_Admin_Page {
 					</span>
 				</div>
 				<textarea id="wcphc-sku-textarea" class="wcphc-sku-textarea" readonly><?php
-					if ( false !== $data && ! empty( $data['skus'] ) ) {
-						echo esc_textarea( implode( ', ', $data['skus'] ) );
-					}
+				if ( false !== $data && ! empty( $data['skus'] ) ) {
+					echo esc_textarea( implode( ', ', $data['skus'] ) );
+				}
 				?></textarea>
 			</div>
 		</div>
@@ -356,9 +362,9 @@ class WCPHC_Admin_Page {
 	 * @param array $data Scan result data.
 	 */
 	private function render_summary( array $data ): void {
-		$labels      = WCPHC_Health_Checker::get_issue_labels();
+		$labels       = WCPHC_Health_Checker::get_issue_labels();
 		$total_issues = count( $data['issues'] );
-		$scanned_at  = isset( $data['scanned_at'] ) ? $data['scanned_at'] : 0;
+		$scanned_at   = isset( $data['scanned_at'] ) ? $data['scanned_at'] : 0;
 		?>
 		<div class="wcphc-summary">
 			<div class="wcphc-summary-card wcphc-card-total">

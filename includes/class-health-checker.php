@@ -117,10 +117,10 @@ class WCPHC_Health_Checker {
 				// Collect SKUs (product + variations).
 				$this->collect_skus( $product, $skus );
 
-				$total_scanned++;
+				++$total_scanned;
 			}
 
-			$page++;
+			++$page;
 		} while ( ( $page - 1 ) * self::BATCH_SIZE < $total );
 
 		$counts = $this->count_by_type( $issues );
@@ -269,7 +269,7 @@ class WCPHC_Health_Checker {
 		if ( $product instanceof WC_Product_Variable ) {
 			$variation_ids = $product->get_children();
 			foreach ( $variation_ids as $variation_id ) {
-				$variation      = wc_get_product( $variation_id );
+				$variation = wc_get_product( $variation_id );
 				if ( ! $variation instanceof WC_Product_Variation ) {
 					continue;
 				}
@@ -452,7 +452,7 @@ class WCPHC_Health_Checker {
 
 		foreach ( $issues as $issue ) {
 			if ( isset( $counts[ $issue['type'] ] ) ) {
-				$counts[ $issue['type'] ]++;
+				++$counts[ $issue['type'] ];
 			}
 		}
 
