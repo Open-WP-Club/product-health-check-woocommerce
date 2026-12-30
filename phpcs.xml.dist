@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<ruleset name="wc-product-health-check">
+	<description>Coding standard for wc-product-health-check: the shared Open WP Club rules.</description>
+
+	<file>wc-product-health-check.php</file>
+	<file>uninstall.php</file>
+	<file>includes</file>
+
+	<rule ref="OpenWPClub"/>
+
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="wc-product-health-check"/>
+			</property>
+		</properties>
+	</rule>
+
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<properties>
+			<property name="prefixes" type="array">
+				<element value="wcphc"/>
+				<element value="wc_product_health_check"/>
+			</property>
+		</properties>
+	</rule>
+</ruleset>

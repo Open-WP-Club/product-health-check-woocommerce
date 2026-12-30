@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpcs-baseline version="3.13.6">
+<violation file="includes/class-admin-page.php" sniff="Squiz.PHP.EmbeddedPhp.ContentAfterEnd" signature="ba6f9784457ed0d1f57c5fe7fd1d64ffb6864c3c"/>
+<violation file="includes/class-admin-page.php" sniff="Squiz.PHP.EmbeddedPhp.ContentBeforeOpen" signature="96cb2cc27b59451515562fbc897fbbfba8a2477c"/>
+<violation file="includes/class-admin-page.php" sniff="WordPress.Files.FileName.InvalidClassFileName" signature="3d54fbc170cb22072be380291f59cb1031f54870"/>
+<violation file="includes/class-admin-page.php" sniff="WordPress.WP.AlternativeFunctions.file_system_operations_fclose" signature="091c883c49b546f8d7d59d110488b8b9971052b8"/>
+<violation file="includes/class-admin-page.php" sniff="WordPress.WP.AlternativeFunctions.file_system_operations_fwrite" signature="8a17422f3b0424051eb5a7c2ccb566eefa50ce64"/>
+<violation file="includes/class-admin-page.php" sniff="WordPress.WP.Capabilities.Unknown" signature="42e10b17d7bdeecc9c1a5d3c2481f9cafe522c1f"/>
+<violation file="includes/class-admin-page.php" sniff="WordPress.WP.Capabilities.Unknown" signature="715fe05ab41f95348d30b687a684578885754b0f"/>
+<violation file="includes/class-admin-page.php" sniff="WordPress.WP.Capabilities.Unknown" signature="882d07298855085067017a9d3d4e82fabeeac508"/>
+<violation file="includes/class-admin-page.php" sniff="WordPress.WP.Capabilities.Unknown" signature="8ddf5ad47cbe3426a17c82559009a1990c40302e"/>
+<violation file="includes/class-cli-command.php" sniff="WordPress.Files.FileName.InvalidClassFileName" signature="3d54fbc170cb22072be380291f59cb1031f54870"/>
+<violation file="includes/class-health-checker.php" sniff="Universal.NamingConventions.NoReservedKeywordParameterNames.parentFound" signature="7152b43663e715dc3c2ddc6d53ebd1c021a4ed31"/>
+<violation file="includes/class-health-checker.php" sniff="WordPress.Files.FileName.InvalidClassFileName" signature="3d54fbc170cb22072be380291f59cb1031f54870"/>
+</phpcs-baseline>
+

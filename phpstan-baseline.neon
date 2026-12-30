@@ -1,0 +1,175 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Call to method get_children\(\) on an unknown class WC_Product\.$#'
+			identifier: class.notFound
+			count: 4
+			path: includes/class-health-checker.php
+
+		-
+			message: '#^Call to method get_children\(\) on an unknown class WC_Product_Variable\.$#'
+			identifier: class.notFound
+			count: 4
+			path: includes/class-health-checker.php
+
+		-
+			message: '#^Call to method get_gallery_image_ids\(\) on an unknown class WC_Product\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/class-health-checker.php
+
+		-
+			message: '#^Call to method get_id\(\) on an unknown class WC_Product\.$#'
+			identifier: class.notFound
+			count: 3
+			path: includes/class-health-checker.php
+
+		-
+			message: '#^Call to method get_id\(\) on an unknown class WC_Product_Variation\.$#'
+			identifier: class.notFound
+			count: 10
+			path: includes/class-health-checker.php
+
+		-
+			message: '#^Call to method get_image_id\(\) on an unknown class WC_Product\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/class-health-checker.php
+
+		-
+			message: '#^Call to method get_image_id\(\) on an unknown class WC_Product_Variation\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/class-health-checker.php
+
+		-
+			message: '#^Call to method get_manage_stock\(\) on an unknown class WC_Product\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/class-health-checker.php
+
+		-
+			message: '#^Call to method get_manage_stock\(\) on an unknown class WC_Product_Variation\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/class-health-checker.php
+
+		-
+			message: '#^Call to method get_name\(\) on an unknown class WC_Product\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/class-health-checker.php
+
+		-
+			message: '#^Call to method get_products\(\) on an unknown class WC_Product_Query\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/class-health-checker.php
+
+		-
+			message: '#^Call to method get_regular_price\(\) on an unknown class WC_Product\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/class-health-checker.php
+
+		-
+			message: '#^Call to method get_regular_price\(\) on an unknown class WC_Product_Variation\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/class-health-checker.php
+
+		-
+			message: '#^Call to method get_sku\(\) on an unknown class WC_Product\.$#'
+			identifier: class.notFound
+			count: 3
+			path: includes/class-health-checker.php
+
+		-
+			message: '#^Call to method get_sku\(\) on an unknown class WC_Product_Variation\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/class-health-checker.php
+
+		-
+			message: '#^Call to method get_stock_quantity\(\) on an unknown class WC_Product\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/class-health-checker.php
+
+		-
+			message: '#^Call to method get_stock_quantity\(\) on an unknown class WC_Product_Variation\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/class-health-checker.php
+
+		-
+			message: '#^Call to method get_type\(\) on an unknown class WC_Product\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/class-health-checker.php
+
+		-
+			message: '#^Class WC_Product_Variable not found\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/class-health-checker.php
+
+		-
+			message: '#^Class WC_Product_Variation not found\.$#'
+			identifier: class.notFound
+			count: 3
+			path: includes/class-health-checker.php
+
+		-
+			message: '#^Function wc_get_product not found\.$#'
+			identifier: function.notFound
+			count: 3
+			path: includes/class-health-checker.php
+
+		-
+			message: '#^Instantiated class WC_Product_Query not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/class-health-checker.php
+
+		-
+			message: '#^PHPDoc tag @var for variable \$products contains unknown class WC_Product\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/class-health-checker.php
+
+		-
+			message: '#^Parameter \$parent of method WCPHC_Health_Checker\:\:check_variation\(\) has invalid type WC_Product\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/class-health-checker.php
+
+		-
+			message: '#^Parameter \$product of method WCPHC_Health_Checker\:\:check_product\(\) has invalid type WC_Product\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/class-health-checker.php
+
+		-
+			message: '#^Parameter \$product of method WCPHC_Health_Checker\:\:collect_skus\(\) has invalid type WC_Product\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/class-health-checker.php
+
+		-
+			message: '#^Parameter \$product of method WCPHC_Health_Checker\:\:make_issue\(\) has invalid type WC_Product\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/class-health-checker.php
+
+		-
+			message: '#^Parameter \$variation of method WCPHC_Health_Checker\:\:check_variation\(\) has invalid type WC_Product_Variation\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/class-health-checker.php
+
+		-
+			message: '#^Parameter &\$skus by\-ref type of method WCPHC_Health_Checker\:\:collect_skus\(\) expects array\<string\>, array\<mixed\> given\.$#'
+			identifier: parameterByRef.type
+			count: 2
+			path: includes/class-health-checker.php
